@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2> 16% Tax Calculator </h2>
+    <label for="subtotal">Enter subtotal</label>
+    <input type="number" id="subtotal" step="0.01"/>
+    <button onclick="calculate()">Calculate</button>
+    <div id = "results"></div>
+
+    <script>
+        function calculate() {
+            const subtotal = parseFloat(document.getElementById("subtotal").value);
+            if (isNaN(subtotal)){
+                document.getElementById("results").innerText="Please enter a valid number.";
+                return;
+            }
+            const tax = subtotal * 0.16;
+            const total = subtotal * 1.16;
+            const isWhole = Number.isInteger(Math.round(total*100)/100);
+            
+            document.getElementById("results").innerHTML=`
+            Subtotal:${subtotal.toFixed(2)}<br />
+            Tax (16%): ${tax.toFixed(2)}<br/>
+            Final Total:${total.toFixed(2)}<br/>
+            Final Total is ${isWhole ? "a whole number ": "NOT a whole number"}
+            `;
+        }
+</script>
+</body>
+</html>
